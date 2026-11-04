@@ -186,7 +186,9 @@ Api_Handlers[InstrType.Newline] = {
         ctx.current_line = ""
     end,
     render: func(instr, ctx)
-        flushLine(ctx)
+        if ctx.current_line
+            flushLine(ctx)
+        end
         if instr.sep
             ctx.rendered_lines.append(ctx.sep_border)
         end
