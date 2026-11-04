@@ -215,7 +215,7 @@ def _bind_extension_modules(globals_env: Environment) -> None:
 def _bind_builtin_helpers(globals_env: Environment) -> None:
     # Math helpers (builtins added on top of the math module namespace).
     mmath = {k: v for k, v in math.__dict__.items() if not k.startswith("_")}
-    mmath.update(abs=abs, max=max, min=min)
+    mmath.update(abs=abs, max=max, min=min, sum=sum)
 
     globals_env.define("math", mmath)
     globals_env.define("json", json)

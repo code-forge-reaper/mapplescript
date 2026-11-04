@@ -68,14 +68,15 @@ export func Border(left, right, width)
     return left + ASCII.H * (width - 2) + right
 end
 export func Center(text, width)
-    var remaining = width - #text
+    var remaining = width - mlib.visualLength(text)
     if remaining < 0 return text end
     var left = math.floor(remaining / 2)
     return " " * left + text + " " * (remaining - left)
 end
 
 export func adjust(s string, width)
-    return ASCII.V + " " + s.ljust(width) + " " + ASCII.V
+    // Changed s.ljust to mlib.visualLjust
+    return ASCII.V + " " + mlib.visualLjust(s, width) + " " + ASCII.V
 end
 
 export func flushLine(ctx)
@@ -97,7 +98,7 @@ export func compute_max_width()
     end
 
     if ctx.current_line
-        ctx.local_max = math.max(ctx.local_max, #ctx.current_line)
+        ctx.local_max = math.max(ctx.local_max, mlib.visualLength(ctx.current_line))
     end
     return ctx.local_max
 end
@@ -138,7 +139,7 @@ end
 
 const stack = []
 
-export func topBox() return stack[#stack - 1] end
+export func topBox() return stack[-1] end
 export func push(box) stack.append(box) end
 export func pop() stack.pop() end
 
@@ -166,7 +167,7 @@ Api_Handlers[InstrType.Centered] = {
 
 Api_Handlers[InstrType.Box] = {
     compute: func(instr, ctx)
-        ctx.local_max = math.max(ctx.local_max, #ctx.current_line)
+        ctx.local_max = math.max(ctx.local_max, mlib.visualLength(ctx.current_line))
         ctx.current_line = ""
         ctx.local_max = math.max(ctx.local_max, instr.width)
     end,
@@ -182,7 +183,7 @@ Api_Handlers[InstrType.Box] = {
 
 Api_Handlers[InstrType.Newline] = {
     compute: func(instr, ctx)
-        ctx.local_max = math.max(ctx.local_max, #ctx.current_line)
+        ctx.local_max = math.max(ctx.local_max, mlib.visualLength(ctx.current_line))
         ctx.current_line = ""
     end,
     render: func(instr, ctx)
@@ -288,7 +289,7 @@ export func Box(items, prepend = "")
     var lines = rendered.split("\n")
     var max_width = 0
     for line in lines do
-        max_width = math.max(max_width, #line)
+        max_width = math.max(max_width, mlib.visualLength(line))
     end
 
     return {
@@ -308,9 +309,9 @@ export func Table(props)
     for key in props do
         col_names.append(key)
         var rows = props[key]
-        var max_len = #key
+        var max_len = mlib.visualLength(key)
         for row in rows do
-            max_len = math.max(max_len, #row)
+            max_len = math.max(max_len, mlib.visualLength(row))
         end
         col_widths.append(max_len)
         max_rows = math.max(max_rows, #rows)
@@ -333,7 +334,8 @@ export func Table(props)
 
     var header = ASCII.V
     for i = 0, #col_names - 1 do
-        header += " " + col_names[i].ljust(col_widths[i]) + " " + ASCII.V
+        header += " " + mlib.visualLjust(col_names[i], col_widths[i]) + " " + ASCII.V
+
     end
     out += header + "\n"
     out += border_line(ASCII.LT, ASCII.CR, ASCII.RT) + "\n"
@@ -344,7 +346,8 @@ export func Table(props)
             var rows = props[col_names[i]]
             var cell = ""
             if r < #rows cell = rows[r] end
-            row += " " + cell.ljust(col_widths[i]) + " " + ASCII.V
+            row += " " + mlib.visualLjust(cell, col_widths[i]) + " " + ASCII.V
+
         end
         out += row + "\n"
     end
