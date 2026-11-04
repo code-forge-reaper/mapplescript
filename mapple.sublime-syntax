@@ -107,7 +107,7 @@ contexts:
 
 
     # Control flow
-    - match: \b(for|break|continue|while|until|do|in|end|else|elseif|if|test|failed|defer)\b
+    - match: \b(for|break|continue|while|until|do|in|end|else|elif|if|test|failed|defer)\b
       scope: keyword.control.flow.mapple
 
     # Types
@@ -194,7 +194,7 @@ contexts:
       scope: keyword.declaration.mapple
 
   operators:
-    - match: ==|!=|<=|>=|\+=|between|-=|\*=|/=|&&|\|\||[=+\-*/<>!]
+    - match: ==|!=|<=|>=|\+=|\|=|between|-=|\*=|/=|&&|\|\||[=+\-*/<>!]
       scope: keyword.operator.mapple
     - match: '[\(\)\[\]\{\}\.,:]'
       scope: punctuation.separator.mapple

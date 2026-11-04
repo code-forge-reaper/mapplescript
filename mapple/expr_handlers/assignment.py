@@ -81,6 +81,10 @@ def Assign(self, expr, env):
             final_value_to_assign = current_value / assigned_value
         elif op == "%=":
             final_value_to_assign = current_value % assigned_value
+        elif op == "|=":
+            final_value_to_assign = current_value | assigned_value
+        elif op == "&=":
+            final_value_to_assign = current_value & assigned_value
         else:
             raise MappleError(expr, f"Unknown compound assignment operator: {op}")
     else:

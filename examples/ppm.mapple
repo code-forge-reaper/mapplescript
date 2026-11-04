@@ -27,7 +27,7 @@ with Fs.open("output.ppm", {mode:"wb"}) as fd do
 	func write(c)
 		if Is.string(c)
 			fd.write(ec(c))
-		elseif Is.array(c)
+		elif Is.array(c)
 			fd.write(Convert.toByteArray(c))
 		else
 			fd.write(c)

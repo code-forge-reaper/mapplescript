@@ -1,21 +1,21 @@
 // tests/test_control.mapple — if / while / for / break / continue / switch-style
 
-// --- If / elseif / else ---
+// --- If / elif / else ---
 var temp = 25
 var msg = ""
 if (temp > 30)
     msg = "hot"
-elseif (temp > 20)
+elif (temp > 20)
     msg = "warm"
 else
     msg = "cold"
 end
-assert msg == "warm", "if-elseif-else"
+assert msg == "warm", "if-elif-else"
 
 temp = 10
 if (temp > 30)
     msg = "hot"
-elseif (temp > 20)
+elif (temp > 20)
     msg = "warm"
 else
     msg = "cold"

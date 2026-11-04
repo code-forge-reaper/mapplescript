@@ -9,7 +9,7 @@ def Call(self, expr, env):
     name_for_stack = getattr(expr.callee, "name", str(expr.callee))
     self.callStack.append(name_for_stack)
     try:
-        if not callable(callee):
+        if not callable(callee) and not (isinstance(callee, dict) and "__call__" in callee):
             raise MappleError(
                 expr,
                 f"{name_for_stack} is not a function (got {type(callee).__name__})",
@@ -31,6 +31,8 @@ def Call(self, expr, env):
             else:
                 v = self.evaluate_expr(arg, env)
                 args.append(v)
+        if isinstance(callee, dict):
+            return callee['__call__'](*args, **kwargs)
         return callee(*args, **kwargs)
     except Exception as E:  # pyright: ignore[reportConstantRedefinition]
         self.errorStack.append(

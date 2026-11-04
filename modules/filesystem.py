@@ -12,7 +12,7 @@ class Fs:
         return p.read_text("utf8") if mode == "str" else p.read_bytes()  # 12
 
     @staticmethod
-    def open(path: PathLike):
+    def file(path: PathLike):
         return pathlib.Path(path)
 
     @staticmethod

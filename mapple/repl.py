@@ -8,7 +8,8 @@ from pathlib import Path
 
 from mapple.nodes import MappleError, ControlFlow
 from mapple.runtime import Interpreter
-from mapple.tokenizer import Tokenizer
+from mapple.parser import Parser
+
 from modules.modules import setup
 
 
@@ -79,8 +80,7 @@ def run_repl() -> int:
         source = "\n".join(buffer)
 
         try:
-            tk = Tokenizer(source, "<repl>")
-            statements = tk.parse_block()
+            statements = Parser(source, "<repl>").parse_block()
         except MappleError as err:
             if _is_incomplete(err):
                 # Keep buffering

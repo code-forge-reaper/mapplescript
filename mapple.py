@@ -36,12 +36,18 @@ def main():
         action="store_true",
         help="start the REPL (default when no script is given)",
     )
+    parser.add_argument(
+        "args",
+        nargs=argparse.REMAINDER,
+        help="arguments passed to the script",
+    )
 
     args = parser.parse_args()
 
-    # No script, or explicit -i with no file → interactive REPL
-    if args.script is None or (args.interactive and args.script is None):
+    # No script → interactive REPL
+    if args.script is None:
         from mapple.repl import run_repl
+
         return run_repl()
 
     if args.script == "-":
@@ -51,6 +57,9 @@ def main():
         with open(args.script, "r", encoding="utf8") as f:
             source = f.read()
         filename = args.script
+
+    # Make script args available to the program
+    sys.argv = [filename] + args.args
 
     interp = Interpreter(source, filename)
     setup(interp, interp.globals)

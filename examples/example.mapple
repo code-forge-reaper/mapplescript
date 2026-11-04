@@ -196,11 +196,11 @@ print("x after *=:", x)
 
 // --- 3. Control Flow ---
 
-// If-Elseif-Else
+// If-elif-Else
 var temperature = 25
 if (temperature > 30)
     print("It's hot!")
-elseif (temperature > 20)
+elif (temperature > 20)
     print("It's warm.")
 else
     print("It's cold.")
@@ -681,7 +681,7 @@ blame past me for writting this cursed-ass object literal parser
 
 
 var ValueTested = 1
-until ValueTested>= 24 do
+until ValueTested>= 24
     ValueTested *= 1.2
     print(ValueTested)
 end

@@ -737,8 +737,7 @@ class Parser:
             elif token.value == "until":
                 self.consume_token()
                 while_condition = self.parse_expression()
-                self.expect_token("do")
-                self.consume_token()
+
                 while_body = self.parse_block_until(["end"])
                 self.expect_token("end")
                 self.consume_token()
@@ -766,7 +765,7 @@ class Parser:
                     raise MappleError(
                         if_condition, "you cannot do assinment ops in 'if' condition"
                     )
-                then_block = self.parse_block_until(["else", "elseif", "end"])
+                then_block = self.parse_block_until(["else", "elif", "end"])
 
                 else_if_blocks = []
                 else_block = None
@@ -774,16 +773,16 @@ class Parser:
                 while (
                     self.get_next_token()
                     and self.get_next_token().type == "keyword"
-                    and self.get_next_token().value == "elseif"
+                    and self.get_next_token().value == "elif"
                 ):
                     self.consume_token()
                     elseif_condition = self.parse_expression()
                     if elseif_condition.type in ["AssignmentExpr"]:
                         raise MappleError(
                             if_condition,
-                            "you cannot do assinment ops in 'elseif' condition",
+                            "you cannot do assinment ops in 'elif' condition",
                         )
-                    elseif_body = self.parse_block_until(["else", "elseif", "end"])
+                    elseif_body = self.parse_block_until(["else", "elif", "end"])
                     else_if_blocks.append(
                         {"condition": elseif_condition, "body": elseif_body}
                     )
@@ -867,7 +866,7 @@ class Parser:
         if (
             next_token
             and next_token.type == "operator"
-            and next_token.value in ["=", "+=", "-=", "*=", "/=", "%="]
+            and next_token.value in ["=", "+=", "|=", "&=", "-=", "*=", "/=", "%="]
         ):
             assignment_op_token = (
                 self.consume_token()

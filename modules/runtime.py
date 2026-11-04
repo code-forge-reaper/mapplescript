@@ -14,7 +14,7 @@ class Runtime:
     def exit(code: int = 0):
         sys.exit(code)
 
-    args: list[str] = sys.argv[1:]
+    args: list[str] = sys.argv
 
     @staticmethod
     def env(key: str | None = None):

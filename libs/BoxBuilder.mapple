@@ -275,7 +275,7 @@ export func Box(items, prepend = "")
             for line in item.split("\n") do
                 AddLine(prepend + line)
             end
-        elseif Is.dict(item) && item.type
+        elif Is.dict(item) && item.type
             newInstruction(item)
         else
             AddLine(prepend + Convert.toStr(item))
