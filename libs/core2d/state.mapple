@@ -1,0 +1,10 @@
+const exports = {
+	init:[]
+	preDraw: []
+	postDraw: []
+	shutdown:[]
+	fonts: {}
+	vsync: 1
+	globalFlags: []
+	targetFPS: 60
+}

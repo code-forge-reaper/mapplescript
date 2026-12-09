@@ -271,11 +271,7 @@ class Interpreter:
                     target_expr,
                     f"Cannot assign to index of non-list/dict: {type(base_object).__name__}",
                 )
-            if not isinstance(index, (int, str)):
-                raise MappleError(
-                    target_expr,
-                    f"List/dict index must be a number or string for assignment. Got: {type(index).__name__}",
-                )
+
             return {"base": base_object, "final_key": index}
         if isinstance(target_expr, PropertyAccess):
             # Recursively evaluate the object part to get the actual object

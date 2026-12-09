@@ -1,0 +1,56 @@
+const state = load("state")
+const py = load("pygame")
+export const KeyStates = {}
+export var LastKeyStates = {}
+
+
+export const MouseState = {}
+export var LastMouseState = {}
+export func mouseDown(btn int)
+    return MouseState.get(btn, false)
+end
+
+export func mouseClicked(key int)
+    const current_state = MouseState.get(key, false)
+    const last_state = LastMouseState.get(key, false)
+
+    // Return True if current state is True and last state is False (key was just pressed)
+    return current_state && !last_state
+end
+
+
+export func keyDown(key int)
+    return KeyStates.get(key, false)
+end
+
+export func keyPressed(key int)
+    const current_state = KeyStates.get(key, false)
+    const last_state = LastKeyStates.get(key, false)
+
+    // Return True if current state is True and last state is False (key was just pressed)
+    return current_state && !last_state
+end
+
+export func axis(a, b)
+    return -(keyDown(a) - keyDown(b))
+end
+
+
+state.preDraw.append(func()
+	LastKeyStates = KeyStates.copy()
+    LastMouseState = MouseState.copy()
+    const mouse = py.mouse.get_pressed(3)
+    for i =0, #mouse - 1 do
+        MouseState[i] = mouse[i]
+    end
+
+    for event in py.event.get([py.KEYDOWN, py.KEYUP]) do
+        if event.type == py.KEYDOWN
+            KeyStates[event.key] = true
+            LastKeyStates[event.key] = false
+        elif event.type == py.KEYUP
+            KeyStates[event.key] = false
+            LastKeyStates[event.key] = true
+        end
+	end
+end)

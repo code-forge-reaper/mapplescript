@@ -25,6 +25,12 @@ Or pipe from stdin:
 echo 'print("hello")' | python mapple.py -
 ```
 
+## Checking what is available
+```mapple
+const doc = load("builtins").help
+doc(Fs)
+```
+
 ## Syntax Highlighting
 
 Sublime Text support is included (`mapple.sublime-syntax`).

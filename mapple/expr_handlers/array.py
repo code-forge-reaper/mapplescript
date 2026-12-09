@@ -15,11 +15,6 @@ def Access(self, expr, env):
             expr,
             f"Cannot access index of non-list/dict/indexible: {type(arr).__name__}",
         )
-    if not isinstance(index, (int, str)):
-        raise MappleError(
-            expr,
-            f"List/dict index must be a number or string. Got: {type(index).__name__}",
-        )
 
     # TODO: instead of whatever we're doing here,
     ## we should check if it is indexable and index is number, if it is,

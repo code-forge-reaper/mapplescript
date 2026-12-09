@@ -1,0 +1,69 @@
+const state = load("state")
+const py = load("pygame")
+py.init()
+export const pygameFlagsMapping = {
+	gl: py.OPENGL | py.DOUBLEBUF
+}
+
+state.running= false
+state.fps= 0
+
+
+export const clock = py.time.Clock()
+export func quit()
+	state.running = false
+end
+
+export func getPygameFlags()
+	var flags = 0
+
+	for flag in state.globalFlags do
+		// you could have other things using pygameFlagsMapping as well
+		if Has.key(pygameFlagsMapping, flag)
+			flags |= pygameFlagsMapping[flag]
+		end
+	end
+	return flags
+end
+
+export func createWindow(width int, height int, title string)
+	const win = py.display.set_mode([width, height], getPygameFlags(), vsync: state.vsync)
+	py.display.set_caption(title)
+	return win
+end
+
+func dispatch(where)
+	for fun in where do fun() end
+end
+
+export func mainloop(fn function)
+	state.running = true
+	var dt = 0.01
+	var lastTime = Time.monotonic("sec")
+	dispatch(state.init)
+	defer
+		dispatch(state.shutdown)
+		py.quit()
+	end
+
+	while state.running
+		var now = Time.monotonic("sec")
+		dt = now - lastTime
+		lastTime = now
+		var hasQuit = py.event.get(py.QUIT)
+		if hasQuit
+			state.running = false
+		end
+
+		dispatch(state.preDraw)
+		fn(dt)
+		dispatch(state.postDraw)
+
+		py.display.flip()
+		if state.targetFPS
+			clock.tick(state.targetFPS)
+		end
+		state.fps = state.fps * 0.9 + (1.0/dt) * 0.1
+	end
+
+end

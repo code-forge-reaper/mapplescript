@@ -1,0 +1,120 @@
+const py = load("pygame")
+const state = load("state")
+export var currentSurf = nil
+const surfaces = []
+export var fontPath = nil
+
+
+export func setTarget(surf)
+    if currentSurf
+        surfaces.append(currentSurf)
+    end
+    currentSurf = surf
+end
+
+
+export func newTarget(width number, height number)
+    return py.Surface([width, height], py.SRCALPHA)
+end
+
+
+export func ensureSurface()
+    if !currentSurf
+        raise(RuntimeError("Please set a target first."))
+    end
+end
+
+
+export func restoreTarget()
+    if !surfaces
+        raise(ValueError("The stack is empty, cannot restore any more."))
+    end
+    currentSurf = surfaces.pop()
+end
+
+export func image(path, resize = nil)
+    var img = py.image.load(path).convert_alpha()
+    if resize
+        matches resize.mode do
+            "scale":
+                img=py.transform.scale_by(img, resize.args)
+            end
+            "resize":
+                const size = [
+                    resize.width || img.width,
+                    resize.height || img.height
+                ]
+                img=py.transform.scale(img, size)
+            end
+            default
+                Runtime.panic("unsuported resize mode")
+            end
+        end
+    end
+    return img
+end
+
+export func fill(color)
+    ensureSurface()
+    currentSurf.fill(color)
+end
+
+
+
+export func loadFont(path, size number)
+    const form = "{}:{}" % [path,size]
+    var e = state.fonts[form]
+    if e return e end
+    print("font not loaded, loading")
+    state.fonts[form] = py.font.Font(path, size)
+    return state.fonts[form]
+end
+
+
+export func setFont(path=nil)
+    fontPath = path
+end
+
+
+export func text(text string, x number, y number, size number, color string)
+    ensureSurface()
+    const font = loadFont(fontPath, size)
+    const textSurface = font.render(text, true, color)
+    currentSurf.blit(textSurface, [x, y])
+end
+
+
+export func line(color, From, To, width=1)
+    ensureSurface()
+    py.draw.line(currentSurf, color, From, To, width)
+end
+
+
+export func rect(x number, y number, width number, height number, color, border_radius=0, filled=true)
+    ensureSurface()
+    if filled
+        py.draw.rect(currentSurf, color, [x, y, width, height],
+                     border_radius: border_radius)
+    else
+        py.draw.rect(currentSurf, color, [x, y, width, height],
+                     1, border_radius: border_radius)
+    end
+end
+
+
+export func surf(surf, x number, y number, w=0, h=0)
+    ensureSurface()
+    if w == 0 w = surf.width end
+    if h == 0 h = surf.height end
+    currentSurf.blit(surf, [x, y], [0, 0, w, h])
+
+end
+
+export func circle(center, radius number, color,filled=true)
+    ensureSurface()
+    if filled
+        py.draw.circle(currentSurf, color, center, radius)
+    else
+        py.draw.circle(currentSurf, color, center, radius, 1)
+    end
+end
