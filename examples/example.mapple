@@ -127,16 +127,16 @@ for m = 0, 5 do
     print("  Current m:", m)
 end
 
-// matches-Case-Default
+// When-Case-Else
 var day = 1
-matches day do
-    "Monday", 1:
+when day matches
+    "Monday", 1 do
         print("Start of the week.")
     end
-    "Wednesday", 3:
+    "Wednesday", 3 do
         print("Mid-week.")
     end
-    default
+    else
         print("Another day.")
     end
 end
@@ -150,18 +150,18 @@ using Moves
 const move = [Scisors,Scisors]
 
 // the "do" is here so mapple doesn't try to parse a lookup
-matches move do
+when move matches
     [Rock, Scisors ],
     [Paper, Rock   ],
-    [Scisors, Paper]:
+    [Scisors, Paper] do
         print("player 1")
     end
     [Scisors, Rock],
     [Rock, Paper],
-    [Paper, Scisors]:
+    [Paper, Scisors] do
         print("player 2")
     end
-    default
+    else
         print("draw")
     end
 end
@@ -362,11 +362,11 @@ test
     var v = 24
     for i=0, 10 do
         v += i
-        matches strict v do
-            24:
+        when strict v matches
+            24 do
                 print("  v is 24")
             end
-            25:
+            25 do
                 print("  v is 25")
             end
         end
@@ -414,14 +414,14 @@ test
     v = 10
     for i=0, 10 do
         v += i
-        matches v do
-            24:
+        when v matches
+            24 do
                 print("  v is 24")
             end
-            25:
+            25 do
                 print("  v is 25")
             end
-            default
+            else
                 print("  v is neither 24 nor 25, it is", v)
             end
         end

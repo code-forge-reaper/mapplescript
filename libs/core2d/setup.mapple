@@ -1,4 +1,6 @@
-export const state = load("state")
 export const draw = load("draw")
 export const input = load("input")
 export const window = load("window")
+export const state = load("state")
+export const loader = load("loader")
+export const assets = load("assets")

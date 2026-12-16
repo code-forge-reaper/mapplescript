@@ -35,18 +35,18 @@ end
 export func image(path, resize = nil)
     var img = py.image.load(path).convert_alpha()
     if resize
-        matches resize.mode do
-            "scale":
+        when resize.mode matches
+            "scale" do
                 img=py.transform.scale_by(img, resize.args)
             end
-            "resize":
+            "resize" do
                 const size = [
                     resize.width || img.width,
                     resize.height || img.height
                 ]
                 img=py.transform.scale(img, size)
             end
-            default
+            else
                 Runtime.panic("unsuported resize mode")
             end
         end

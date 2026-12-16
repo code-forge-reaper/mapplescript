@@ -188,7 +188,7 @@ contexts:
       scope: constant.language.mapple
 
   types: # the "keyword.declaration.mapple" is just here because i don't know what else to label it as
-    - match: \b(matches|strict|default)\b
+    - match: \b(matches|strict|when)\b
       captures:
         1: keyword.declaration.mapple
       scope: keyword.declaration.mapple

@@ -526,7 +526,7 @@ class Parser:
                     token.column,
                 )
 
-            elif token.value == "matches":
+            elif token.value == "when":
                 self.consume_token()
                 strict = False
                 if (
@@ -538,12 +538,12 @@ class Parser:
                     strict = True
                 switch_expr = self.parse_expression()
                 cases = []
-                self.expect_token("do")
+                self.expect_token("matches")
                 self.consume_token()
                 while (
                     self.get_next_token()
                     # and not self.get_next_token().type == "keyword"
-                    and not self.get_next_token().value in ["default", "end"]
+                    and not self.get_next_token().value in ["else", "end"]
                 ):
                     case_expr = self.parse_expression()
                     if self.get_next_token().value == ",":
@@ -552,7 +552,7 @@ class Parser:
                         while (
                             self.get_next_token()
                             # and not self.get_next_token().type == "keyword"
-                            and not self.get_next_token().value == ":"
+                            and not self.get_next_token().value == "do"
                         ):
                             case_expr.append(self.parse_expression())
                             if (
@@ -562,7 +562,7 @@ class Parser:
                             ):
                                 self.expect_token(",")
                                 self.consume_token()
-                    self.expect_token(":")
+                    self.expect_token("do")
                     self.consume_token()
                     case_body = self.parse_block_until(["end"])
                     self.expect_token("end")
@@ -578,12 +578,12 @@ class Parser:
                 if (
                     self.get_next_token()
                     and self.get_next_token().type == "keyword"
-                    and self.get_next_token().value == "default"
+                    and self.get_next_token().value == "else"
                 ):
                     if strict:
                         raise MappleError(
                             self.consume_token(),
-                            "Cannot use 'default' when strict is enabled",
+                            "Cannot use 'else' when strict is enabled",
                         )
                     self.consume_token()
                     default_body = self.parse_block_until(["end"])

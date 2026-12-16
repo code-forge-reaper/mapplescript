@@ -1,0 +1,25 @@
+const os = load("os")
+export const loaders = {}
+export func loadAsset(path, compact args)
+	var ext = os.path.splitext(path)[1]
+	for group in loaders.items() do
+		if Has.inside(group[1], ext)
+			return group[0](path, unpack args)
+		end
+	end
+    ValueError("there is no loader defined for (path={}, ext={})".format(
+    	path,
+    	ext
+    )) -> raise
+end
+
+export func Loader(fn) = func(ext) = defineLoader(fn, ext)
+
+
+export func defineLoader(fn, ext)
+	if loaders.get(fn, nil) == nil
+        loaders[fn] = []
+    end
+    loaders[fn].extend(ext)
+    return fn
+end

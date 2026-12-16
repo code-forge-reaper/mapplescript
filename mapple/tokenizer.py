@@ -1,7 +1,7 @@
 import pathlib
 
-from mapple.classes.mappleError import MappleError
-from mapple.classes.baseToken import Token
+from .classes.mappleError import MappleError
+from .classes.baseToken import Token
 
 # from .classes import MappleError, Token
 
@@ -37,7 +37,7 @@ class Tokenizer:
         "matches",
         "private",
         "strict",
-        "default",
+        "when",
         "using",
         "define",
         "enum",

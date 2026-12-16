@@ -15,17 +15,17 @@ using Color
 
 var chosen = Green
 var label = ""
-matches chosen do
-    Red:
+when chosen matches
+    Red do
         label = "r"
     end
-    Green:
+    Green do
         label = "g"
     end
-    Blue:
+    Blue do
         label = "b"
     end
-    default
+    else
         label = "?"
     end
 end
@@ -34,14 +34,14 @@ assert label == "g", "matches enum"
 // string matches
 var day = "Monday"
 var kind = ""
-matches day do
-    "Monday", "Tuesday":
+when day matches
+    "Monday", "Tuesday" do
         kind = "early"
     end
-    "Friday":
+    "Friday" do
         kind = "late"
     end
-    default
+    else
         kind = "other"
     end
 end

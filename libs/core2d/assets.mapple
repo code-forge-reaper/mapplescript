@@ -1,0 +1,37 @@
+const py = load("pygame")
+const loader = load("loader")
+
+export func loadImage(path, resize = nil)
+    var img = py.image.load(path).convert_alpha()
+    if resize
+        when resize.mode matches
+            "scale" do
+                img=py.transform.scale_by(img, resize.by)
+            end
+            "resize" do
+                const size = [
+                    resize.width || img.width,
+                    resize.height || img.height
+                ]
+                img=py.transform.scale(img, size)
+            end
+            else
+                Runtime.panic("unsuported resize mode")
+            end
+        end
+    end
+    return img
+end
+
+const fns = {
+	loadImage:[ ".png", ".jpg", ".bmp" ]
+}
+// this is because i made the decision of making bare idents
+// turn into actual keys on mapple
+const fnm= {
+    loadImage
+}
+
+for group in fns.items() do
+	loader.defineLoader(group[0]->fnm.get, group[1])
+end
