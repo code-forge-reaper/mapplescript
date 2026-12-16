@@ -1,5 +1,5 @@
 const os = load("os")
-export const loaders = {}
+const loaders = {}
 export func loadAsset(path, compact args)
 	var ext = os.path.splitext(path)[1]
 	for group in loaders.items() do
