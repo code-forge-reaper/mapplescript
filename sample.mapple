@@ -5,7 +5,7 @@ class Person
     end
 end
 
-var p = new Person("Alice")
+var p = Person("Alice")
 
 p.greet = func()
     print("Hello, my name is " + self.name)
