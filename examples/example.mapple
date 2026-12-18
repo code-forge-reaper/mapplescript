@@ -330,13 +330,13 @@ class Animal
         print("This is an animal named {}.".format(self.name))
     end
 end
-var animal = new Animal("Lion", "Roar")
+var animal = Animal("Lion", "Roar")
 class Cat inherits Animal
     func init()
         Base("Cat", "Meow")
     end
 end
-var cat = new Cat()
+var cat = Cat()
 animal.makeSound()
 animal.describe()
 cat.makeSound()
@@ -348,14 +348,14 @@ class Vector2
         $x=x $y=y
     end
 
-    func __Add(v2) return new Vector2(self.x + v2.x, self.y + v2.y) end
-    func __Sub(v2) return new Vector2(self.x - v2.x, self.y - v2.y) end
-    func __Mul(v2) return new Vector2(self.x * v2.x, self.y * v2.y) end
+    func __Add(v2) return Vector2(self.x + v2.x, self.y + v2.y) end
+    func __Sub(v2) return Vector2(self.x - v2.x, self.y - v2.y) end
+    func __Mul(v2) return Vector2(self.x * v2.x, self.y * v2.y) end
     func __Str() return "Vector2(x: {}, y: {})" % [self.x, self.y] end
 end
 
-var v1 = new Vector2(20,20)
-var v2 = new Vector2(50,20)
+var v1 = Vector2(20,20)
+var v2 = Vector2(50,20)
 print("vector math : v1 + v2 = ",v1+v2)
 // this test the "matches" statement, as well as arrow/pipe("->")
 test
@@ -389,7 +389,7 @@ class Window
     func getPos() return {x:$x,y:$y} end
 end
 
-var c = new Window()
+var c = Window()
 c.setPos(20,20)
 print(c.getPos(), c)
 
@@ -442,7 +442,7 @@ class Temp2
         $current = current
     end
 end
-print(new Temp2(100,10,24))
+print(Temp2(100,10,24))
 
 var ob = {x:2,y:3,z:4}
 using ob // the pyqt example uses this
@@ -564,7 +564,7 @@ class SimpleManager
     func __exit__()print("bye")end
 end
 
-with (new SimpleManager()) as sample do
+with (SimpleManager()) as sample do
     print(sample.name)
 end
 
@@ -699,9 +699,9 @@ class ROnlyApi
         func set()=raise(ValueError("cannot assign to VERSION"))
 end
 
-const ROnlyApi = new ROnlyApi()
+const ROnlyApi = ROnlyApi()
 
-var v = new SampleSound()
+var v = SampleSound()
 // welp, just found out that proxies are more or less like pointers now
 using v
 

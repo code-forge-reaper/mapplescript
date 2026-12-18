@@ -67,7 +67,7 @@ def main():
     if args.dump:
         from pprint import pprint
 
-        bb = interp.tk.parse_block()
+        bb = interp.parser.parse_block()
         for b in bb:
             pprint(b.to_dict())
     else:

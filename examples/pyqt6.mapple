@@ -103,6 +103,6 @@ end
 
 // Application entry point
 const app = QApplication(Runtime.args)
-const win = new Win(app)
+const win = Win(app)
 win.show()
 app.exec()

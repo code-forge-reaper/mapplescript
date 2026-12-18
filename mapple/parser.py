@@ -839,7 +839,7 @@ class Parser:
                     # It must either be a non-keyword, or be one of the keywords that can begin an expression.
                     if not (
                         next_token.type == "keyword"
-                        and next_token.value not in ("new", "func", "enum")
+                        and next_token.value not in ("func", "enum")
                     ):
                         return_expression = self.parse_expression()
                 return ReturnStmt(
@@ -1341,39 +1341,6 @@ class Parser:
 
             node = EnumDef(values, token.file, token.line, token.column)
 
-        elif token.type == "keyword" and token.value == "new":
-            self.consume_token()  # consume 'new'
-            # Parse the fully qualified class name, e.g., "module.sub.ClassName"
-            name_parts = []
-            name_part_token = self.expect_type("identifier")
-            name_parts.append(name_part_token.value)
-            # Use the token from the first part of the name for error reporting
-            new_instance_file = name_part_token.file
-            new_instance_line = name_part_token.line
-            new_instance_column = name_part_token.column
-            self.consume_token()  # Consume the first identifier
-
-            while self.get_next_token() and self.get_next_token().value == ".":
-                self.consume_token()  # Consume the dot
-                name_part_token = self.expect_type("identifier")
-                name_parts.append(name_part_token.value)
-                self.consume_token()  # Consume the next identifier
-
-            full_class_name = ".".join(name_parts)
-
-            self.expect_token("(")
-            self.consume_token()
-
-            args = self.parse_argument_list()
-            self.expect_token(")")
-            self.consume_token()
-            node = NewInstance(
-                full_class_name,
-                args,
-                new_instance_file,
-                new_instance_line,
-                new_instance_column,
-            )
         elif token.value == "@":
             at_token = self.consume_token()  # Consume '@'
             wrapper = self.parse_expression()

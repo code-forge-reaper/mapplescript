@@ -25,7 +25,6 @@ from .classes.arrayAccess import ArrayAccess
 from .classes.arrayLiteral import ArrayLiteral
 from .classes.objectLiteral import ObjectLiteral
 from .classes.assignmentExpr import AssignmentExpr
-from .classes.newInstance import NewInstance
 from .classes.explodeExpr import ExplodeExpr
 from .classes.namedArg import NamedArg
 from .classes.decoratorExpr import DecoratorExpr

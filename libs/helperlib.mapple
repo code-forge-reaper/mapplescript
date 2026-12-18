@@ -62,13 +62,13 @@ export class Vec2
     $y=y
   end
   func __Add(v2)  // vec2 + vec2
-    return new Vec2($x + v2.x, $y + v2.y)
+    return Vec2($x + v2.x, $y + v2.y)
   end
   func __Sub(v2)
-    return new Vec2($x - v2.x, $y - v2.y)
+    return Vec2($x - v2.x, $y - v2.y)
   end
   func __Mul(v2)
-    return new Vec2($x * v2.x, $y * v2.y)
+    return Vec2($x * v2.x, $y * v2.y)
   end
   func __Str()
     return "Vec2({},{})" % [self.x,self.y]
@@ -87,8 +87,8 @@ if __IS_MAIN__
   var grid = grid2D(20,20)
   print(grid)
   print(#grid)
-  var v1 = new Vec2(20,20)
-  var v2 = new Vec2(10,10)
+  var v1 = Vec2(20,20)
+  var v2 = Vec2(10,10)
   print(v1+v2)
   print(v1-v2)
   print(v1*v2)

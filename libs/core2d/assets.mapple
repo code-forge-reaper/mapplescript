@@ -1,24 +1,27 @@
 const py = load("pygame")
 const loader = load("loader")
+export func resizeImage(img, resize)
+    when resize.mode matches
+        "scale" do
+            return py.transform.scale_by(img, resize.by)
+        end
+        "resize" do
+            const size = [
+                resize.width || img.width,
+                resize.height || img.height
+            ]
+            return py.transform.scale(img, size)
+        end
+        else
+            Runtime.panic("unsuported resize mode")
+        end
+    end
+end
 
 export func loadImage(path, resize = nil)
     var img = py.image.load(path).convert_alpha()
     if resize
-        when resize.mode matches
-            "scale" do
-                img=py.transform.scale_by(img, resize.by)
-            end
-            "resize" do
-                const size = [
-                    resize.width || img.width,
-                    resize.height || img.height
-                ]
-                img=py.transform.scale(img, size)
-            end
-            else
-                Runtime.panic("unsuported resize mode")
-            end
-        end
+        img=resizeImage(img, resize)
     end
     return img
 end

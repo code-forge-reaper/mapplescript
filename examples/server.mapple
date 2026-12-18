@@ -71,7 +71,7 @@ with sock.socket(sock.AF_INET, sock.SOCK_STREAM) as sc do
     with sc.accept() as connection do
       wasteClient(connection[0].recv) //don't give a shit about what the client sent, be gone
 
-      with new Client(connection[0]) as client do
+      with Client(connection[0]) as client do
         client.send({
           type:"application/json",
           data:json.dumps({"message":"hello, world"}),//.encode("utf8"),

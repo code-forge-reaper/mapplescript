@@ -46,7 +46,6 @@ class Tokenizer:
         "record",
         "inherits",
         "static",
-        "new",
         "with",
         "unpack",
         "compact",

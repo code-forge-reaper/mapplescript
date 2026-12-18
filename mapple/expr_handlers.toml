@@ -7,9 +7,6 @@ LambdaDecl= "Lambda"
 [decorator]
 DecoratorExpr="Decorator"
 
-[newInstance]
-NewInstance = "New"
-
 [obj]
 ObjectLiteral="Object"
 
